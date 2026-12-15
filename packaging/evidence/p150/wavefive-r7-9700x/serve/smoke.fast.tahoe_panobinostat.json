@@ -1,0 +1,255 @@
+{
+ "started": "2026-12-11T09:18:51Z",
+ "health": {
+  "status": "ok",
+  "model": "cellgemma-p150",
+  "backend": "tt",
+  "profile": "fast",
+  "device": {
+   "backend": "tt",
+   "arch": "blackhole",
+   "mesh_shape": "1x1",
+   "dispatch": "worker",
+   "grid": "11x10",
+   "decode_trace": true
+  },
+  "error": null
+ },
+ "info": {
+  "model": "cellgemma-p150",
+  "task": "single-cell perturbation response prediction (ranked residual genes, then expression)",
+  "status": "ok",
+  "hardware": "Tenstorrent Blackhole p150 (single chip) via tt-nn",
+  "mesh_shape": "1x1",
+  "boot_ms": 8793.239059999905,
+  "max_body_bytes": 8388608,
+  "input": {
+   "dataset": [
+    "dong",
+    "emeraldbay",
+    "hepg2",
+    "jurkat",
+    "k562",
+    "l1000",
+    "norman",
+    "parse",
+    "rpe1",
+    "sciplex",
+    "tahoe",
+    "tisch",
+    "vcc"
+   ],
+   "perturbation": "card free text (drug, cytokine, treatment)",
+   "knockdown": "gene symbols (knowledge-graph sentences from the repo)",
+   "cell_index": {
+    "tahoe": 100,
+    "k562": 100
+   },
+   "control": "gene -> log1p normalized expression",
+   "max_new_tokens": 8192,
+   "batch_size": 1
+  },
+  "backend": "tt",
+  "profile": "fast",
+  "precision": {
+   "name": "bfp8",
+   "shared_mlp": "bfp8",
+   "attention": "bfp8",
+   "router": "bf16",
+   "lm_head": "bf16",
+   "embedding": "bf16"
+  },
+  "weights": {
+   "repo": "google/cellgemma-e4b",
+   "revision": "6212145e0131d3744171739ea5232afc6aaa7c76"
+  },
+  "warmup_ms": 2073.8031530017906,
+  "max_seq_len": 16384,
+  "decoding": "greedy",
+  "stop_token_ids": [
+   1,
+   106
+  ],
+  "device": {
+   "backend": "tt",
+   "arch": "blackhole",
+   "mesh_shape": "1x1",
+   "dispatch": "worker",
+   "grid": "11x10",
+   "decode_trace": true
+  },
+  "use": "research only; biology, not clinical"
+ },
+ "models": {
+  "object": "list",
+  "data": [
+   {
+    "id": "google/cellgemma-e4b",
+    "object": "model",
+    "owned_by": "google"
+   }
+  ]
+ },
+ "sample": "tahoe_panobinostat",
+ "predict_status": 200,
+ "predict_rtt_ms": 4500.2,
+ "predict": {
+  "model": "cellgemma-p150",
+  "weights": "google/cellgemma-e4b@6212145e0131d3744171739ea5232afc6aaa7c76",
+  "backend": "tt",
+  "profile": "fast",
+  "text": "+HSP90AA1 -MDM2 +H1-0 -SMAD3 +H3-3B -CA12 +DHRS2 -FNDC3B +ARL6IP1 -PTPRJ +JPT1 -GRB10 +MKI67 -SERPINE1 +TOP2A -NDRG1 +CALM2 -SPTBN1 +AREG -SOD2 +CALM1 -GBE1 +RRM2 -PDE4D +CENPF -PTK2 +ZSWIM6 -USP34 +ALDOA -PARD3 +ACTG1 -FMNL2",
+  "token_ids": [
+   236862,
+   277136,
+   753,
+   263701,
+   900,
+   269953,
+   753,
+   269601,
+   900,
+   278761,
+   753,
+   279305,
+   900,
+   272278,
+   753,
+   272976,
+   900,
+   271136,
+   753,
+   265763,
+   900,
+   264408,
+   753,
+   277770,
+   900,
+   281607,
+   753,
+   275421,
+   900,
+   268744,
+   753,
+   265863,
+   900,
+   278684,
+   753,
+   278636,
+   900,
+   263053,
+   753,
+   268277,
+   900,
+   265624,
+   753,
+   262350,
+   900,
+   267428,
+   753,
+   280793,
+   900,
+   265112,
+   753,
+   265704,
+   900,
+   266829,
+   753,
+   265246,
+   900,
+   270917,
+   753,
+   270870,
+   900,
+   263021,
+   753,
+   268273
+  ],
+  "up": [
+   "HSP90AA1",
+   "H1-0",
+   "H3-3B",
+   "DHRS2",
+   "ARL6IP1",
+   "JPT1",
+   "MKI67",
+   "TOP2A",
+   "CALM2",
+   "AREG",
+   "CALM1",
+   "RRM2",
+   "CENPF",
+   "ZSWIM6",
+   "ALDOA",
+   "ACTG1"
+  ],
+  "down": [
+   "MDM2",
+   "SMAD3",
+   "CA12",
+   "FNDC3B",
+   "PTPRJ",
+   "GRB10",
+   "SERPINE1",
+   "NDRG1",
+   "SPTBN1",
+   "SOD2",
+   "GBE1",
+   "PDE4D",
+   "PTK2",
+   "USP34",
+   "PARD3",
+   "FMNL2"
+  ],
+  "finish_reason": "length",
+  "usage": {
+   "prompt_tokens": 4128,
+   "completion_tokens": 64
+  },
+  "timing_ms": {
+   "preprocess": 41.223,
+   "prefill": 1596.668,
+   "decode": 2839.567,
+   "decode_per_token": 45.072,
+   "generate": 4437.652,
+   "stage2": 2.311,
+   "model_total": 4481.186,
+   "lock_wait": 0.001,
+   "total": 4494.369
+  }
+ },
+ "reference_metrics": {
+  "first_token_match": 1.0,
+  "top10_overlap": 1.0,
+  "prefix_tokens": 7,
+  "tokens": 64,
+  "reference_tokens": 64
+ },
+ "bad_requests": [
+  {
+   "status": 400,
+   "body": {
+    "detail": "dataset 'mouse': expected one of ('dong', 'emeraldbay', 'hepg2', 'jurkat', 'k562', 'l1000', 'norman', 'parse', 'rpe1', 'sciplex', 'tahoe', 'tisch', 'vcc')"
+   }
+  },
+  {
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "extra_forbidden",
+      "loc": [
+       "body",
+       "temperature"
+      ],
+      "msg": "Extra inputs are not permitted",
+      "input": 0.7
+     }
+    ]
+   }
+  }
+ ],
+ "result": "PASS",
+ "fails": [],
+ "line": "PASS cellgemma-p150 backend=tt profile=fast sample=tahoe_panobinostat tokens=64 first_token_match=1.0 top10_overlap=1.0 text='+HSP90AA1 -MDM2 +H1-0 -SMAD3 +H3-3B -CA12 +DHRS2 -FNDC3B +ARL6IP1 -PTPRJ +JPT1 -'"
+}

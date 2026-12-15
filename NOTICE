@@ -1,0 +1,28 @@
+cellgemma-p150
+Copyright 2026 1c99
+
+The port and serving code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+It is unofficial and is not affiliated with or endorsed by Tenstorrent, Google or Hugging Face.
+
+Research use only. Not a medical device. Not for diagnosis or treatment.
+
+Model weights (not included in this repository)
+  google/cellgemma-e4b, commit 6212145e0131d3744171739ea5232afc6aaa7c76
+  https://huggingface.co/google/cellgemma-e4b
+  Apache-2.0 (Gemma Apache 2.0 page, https://ai.google.dev/gemma/apache_2), including the repository's
+  ExpressionDecoders, controls_sample.json and kg_sentences.json. The weights and those files are downloaded from
+  that repository at run time and are not redistributed here.
+
+Third-party code used or followed
+  tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
+  tt-metal models/demos/gemma4, models/tt_transformers and models/common are used from tt-metal, Apache-2.0.
+  The ExpressionDecoder module, prompt template and output parsing follow the example code of the
+  google/cellgemma-e4b model card, Apache-2.0.
+  Hugging Face transformers (Gemma 4 modules, the fp32 CPU reference), Apache-2.0, a dependency.
+
+Data
+  code/tt_cellgemma/samples/*.request.json name control cells of google/cellgemma-e4b's controls_sample.json and
+  the model card's two examples, Apache-2.0. No expression data is copied into this repository.
+  The *.reference.json files are fp32 CPU outputs of those requests, Apache-2.0.
+  Details: code/tt_cellgemma/samples/README.md.
+  The repository holds no patient data.

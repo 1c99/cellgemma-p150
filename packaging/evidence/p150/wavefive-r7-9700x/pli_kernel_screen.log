@@ -1,0 +1,28 @@
+default {'k562_myc': ('02f28d946bf3', '5045465e18c2'), 'tahoe_panobinostat': ('4e503a1ab536', '2673edd763da')}
+threads_1 {'k562_myc': ('02f28d946bf3', '5045465e18c2'), 'tahoe_panobinostat': ('4e503a1ab536', '2673edd763da')}
+threads_24 {'k562_myc': ('02f28d946bf3', '5045465e18c2'), 'tahoe_panobinostat': ('4e503a1ab536', '2673edd763da')}
+aten_avx2 {'k562_myc': ('02f28d946bf3', '5045465e18c2'), 'tahoe_panobinostat': ('4e503a1ab536', '2673edd763da')}
+aten_scalar {'k562_myc': ('02f28d946bf3', '5045465e18c2'), 'tahoe_panobinostat': ('4e503a1ab536', '2673edd763da')}
+mkl_cbwr_avx2 {'k562_myc': ('02f28d946bf3', '5045465e18c2'), 'tahoe_panobinostat': ('4e503a1ab536', '2673edd763da')}
+mkl_cbwr_compatible {'k562_myc': ('e323392fe4a8', '5045465e18c2'), 'tahoe_panobinostat': ('d7032d608616', '2673edd763da')}
+intel_mkl_sse42 {'k562_myc': ('4500b845b5e6', '5045465e18c2'), 'tahoe_panobinostat': ('9de257507b39', '2673edd763da')}
+intel_mkl_avx2 {'k562_myc': ('02f28d946bf3', '5045465e18c2'), 'tahoe_panobinostat': ('4e503a1ab536', '2673edd763da')}
+intel_mkl_avx512 {'k562_myc': ('6a4caf7727d3', '5045465e18c2'), 'tahoe_panobinostat': ('70834b09ff78', '2673edd763da')}
+intel_mkl_avx2_threads_24 {'k562_myc': ('02f28d946bf3', '5045465e18c2'), 'tahoe_panobinostat': ('4e503a1ab536', '2673edd763da')}
+{
+ "k562_myc": {
+  "upstream_fp32_bf16": 4,
+  "canonical_bf16": 1,
+  "canonical_decode_rows_bf16": 1,
+  "transformers_fp32": 4,
+  "canonical_decode_rows_equal_prefill_rows": true
+ },
+ "tahoe_panobinostat": {
+  "upstream_fp32_bf16": 4,
+  "canonical_bf16": 1,
+  "canonical_decode_rows_bf16": 1,
+  "transformers_fp32": 4,
+  "canonical_decode_rows_equal_prefill_rows": true
+ }
+}
+exit 0

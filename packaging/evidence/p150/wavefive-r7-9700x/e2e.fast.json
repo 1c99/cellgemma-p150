@@ -1,0 +1,160 @@
+{
+ "profile": "fast",
+ "source": "e2e.check.fast.log (the JSON object test_e2e_gates prints)",
+ "steps": 256,
+ "gates": 25,
+ "passed": 22,
+ "pytest": "1 failed, 1 passed, 2 warnings in 78.43s (0:01:18)",
+ "rows": {
+  "gate.tahoe_panobinostat_first_token": {
+   "value": 1.0,
+   "threshold": 1.0,
+   "direction": "min",
+   "pass": true
+  },
+  "gate.tahoe_panobinostat_top10_overlap": {
+   "value": 1.0,
+   "threshold": 1.0,
+   "direction": "min",
+   "pass": true
+  },
+  "gate.tahoe_panobinostat_top25_overlap": {
+   "value": 0.96,
+   "threshold": 1.0,
+   "direction": "min",
+   "pass": false
+  },
+  "gate.tahoe_panobinostat_rank_spearman": {
+   "value": 0.9913391030684499,
+   "threshold": 0.98859,
+   "direction": "min",
+   "pass": true
+  },
+  "gate.tahoe_panobinostat_expression_pcc": {
+   "value": 0.9962079553621073,
+   "threshold": 0.99607,
+   "direction": "min",
+   "pass": true
+  },
+  "gate.k562_myc_first_token": {
+   "value": 1.0,
+   "threshold": 1.0,
+   "direction": "min",
+   "pass": true
+  },
+  "gate.k562_myc_top10_overlap": {
+   "value": 0.7,
+   "threshold": 1.0,
+   "direction": "min",
+   "pass": false
+  },
+  "gate.k562_myc_top25_overlap": {
+   "value": 0.72,
+   "threshold": 0.84,
+   "direction": "min",
+   "pass": false
+  },
+  "gate.k562_myc_rank_spearman": {
+   "value": 0.8115141187925999,
+   "threshold": 0.75635,
+   "direction": "min",
+   "pass": true
+  },
+  "gate.k562_myc_expression_pcc": {
+   "value": 0.5636788722844737,
+   "threshold": 0.39502,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.k562_gata1_first_token": {
+   "value": 1.0,
+   "threshold": 1.0,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.k562_gata1_top10_overlap": {
+   "value": 1.0,
+   "threshold": 0.9,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.k562_gata1_top25_overlap": {
+   "value": 0.92,
+   "threshold": 0.88,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.k562_gata1_rank_spearman": {
+   "value": 0.8459406494960805,
+   "threshold": 0.53536,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.k562_gata1_expression_pcc": {
+   "value": 0.64326336528217,
+   "threshold": 0.31892,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.k562_myc_gata1_first_token": {
+   "value": 1.0,
+   "threshold": 1.0,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.k562_myc_gata1_top10_overlap": {
+   "value": 1.0,
+   "threshold": 0.8,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.k562_myc_gata1_top25_overlap": {
+   "value": 0.88,
+   "threshold": 0.88,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.k562_myc_gata1_rank_spearman": {
+   "value": 0.9411178424858315,
+   "threshold": 0.77408,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.k562_myc_gata1_expression_pcc": {
+   "value": 0.6398154610625977,
+   "threshold": 0.42862,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.tahoe_panobinostat_c1_first_token": {
+   "value": 1.0,
+   "threshold": 1.0,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.tahoe_panobinostat_c1_top10_overlap": {
+   "value": 0.9,
+   "threshold": 0.9,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.tahoe_panobinostat_c1_top25_overlap": {
+   "value": 0.92,
+   "threshold": 0.88,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.tahoe_panobinostat_c1_rank_spearman": {
+   "value": 0.9771191327413218,
+   "threshold": 0.96054,
+   "direction": "min",
+   "pass": true
+  },
+  "heldout.tahoe_panobinostat_c1_expression_pcc": {
+   "value": 0.9935904465696361,
+   "threshold": 0.99241,
+   "direction": "min",
+   "pass": true
+  }
+ }
+}
