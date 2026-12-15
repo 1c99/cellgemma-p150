@@ -1,0 +1,111 @@
+{
+ "what": "fp32 CPU goldens (code/scripts/make_goldens.py, transformers Gemma4ForCausalLM, greedy) regenerated on this host on 2026-12-10, because the golden tensors are not committed (about 6 GB per gate sample) and were not on this host. Gate samples with stages, 1024 tokens, 128 full-logit steps, 8 threads; held-out samples --text-only.",
+ "samples": {
+  "k562_gata1": {
+   "prompt_len": 4514,
+   "generated": 1024,
+   "stopped": false,
+   "seconds": 603.4,
+   "max_new_tokens": 1024,
+   "sample": "k562_gata1",
+   "dtype": "float32",
+   "transformers": "5.12.1",
+   "torch": "2.11.0+cpu",
+   "stops": [
+    1,
+    106
+   ]
+  },
+  "k562_myc": {
+   "prompt_len": 4484,
+   "generated": 1024,
+   "stopped": false,
+   "seconds": 601.6,
+   "max_new_tokens": 1024,
+   "sample": "k562_myc",
+   "dtype": "float32",
+   "transformers": "5.12.1",
+   "torch": "2.11.0+cpu",
+   "stops": [
+    1,
+    106
+   ]
+  },
+  "k562_myc_gata1": {
+   "prompt_len": 4920,
+   "generated": 1024,
+   "stopped": false,
+   "seconds": 598.5,
+   "max_new_tokens": 1024,
+   "sample": "k562_myc_gata1",
+   "dtype": "float32",
+   "transformers": "5.12.1",
+   "torch": "2.11.0+cpu",
+   "stops": [
+    1,
+    106
+   ]
+  },
+  "tahoe_panobinostat": {
+   "prompt_len": 4128,
+   "generated": 1024,
+   "stopped": false,
+   "seconds": 586.5,
+   "max_new_tokens": 1024,
+   "sample": "tahoe_panobinostat",
+   "dtype": "float32",
+   "transformers": "5.12.1",
+   "torch": "2.11.0+cpu",
+   "stops": [
+    1,
+    106
+   ]
+  },
+  "tahoe_panobinostat_c1": {
+   "prompt_len": 4128,
+   "generated": 1024,
+   "stopped": false,
+   "seconds": 585.5,
+   "max_new_tokens": 1024,
+   "sample": "tahoe_panobinostat_c1",
+   "dtype": "float32",
+   "transformers": "5.12.1",
+   "torch": "2.11.0+cpu",
+   "stops": [
+    1,
+    106
+   ]
+  }
+ },
+ "vs_committed_reference": {
+  "tahoe_panobinostat": {
+   "prompt_tokens_equal": true,
+   "tokens_compared": 64,
+   "first_differing_token": null
+  },
+  "k562_myc": {
+   "prompt_tokens_equal": true,
+   "tokens_compared": 64,
+   "first_differing_token": 55,
+   "golden_top2_ids": [
+    277791,
+    267059
+   ],
+   "golden_top2_logits": [
+    28.343570709228516,
+    28.164094924926758
+   ],
+   "committed_reference_id": 267059
+  }
+ },
+ "thread_count_check_k562_myc": {
+  "threads_16": {
+   "tokens": 64,
+   "equal_to_8_threads": true
+  },
+  "threads_4": {
+   "tokens": 64,
+   "equal_to_8_threads": true
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "sample": "k562_myc",
+ "profile": "bf16",
+ "prompt_len": 4484,
+ "build_seconds": 5.9,
+ "generated": 64,
+ "timing_ms": {
+  "prefill": 1842.549,
+  "decode": 3629.117,
+  "decode_per_token": 57.605
+ },
+ "text": "+GYPB -VIM +BLVRB -FTL +HBZ -RPL4 +ALAS2 -RPL12 +SLC25A37 -HMGA1 +HBG2 -NOP16 +CHI3L2 -EEF2 +GYPC -RPL36 +CCND3 -NOLC1 +HEMGN -RPS10 +CRYM -PPA1 +UBAC1 -RPL7 +FAM210B -NPM1 +UROD -RPL14 +MYL4 -BZW2 +KLF1 -C1QBP"
+}
+exit 0

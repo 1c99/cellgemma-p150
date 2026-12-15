@@ -1,0 +1,16 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+*.safetensors
+*.pt
+*.bin
+generated/
+jobs/
+smoke/
+# derived tensors (goldens, tt weight caches) never go in the repo
+goldens/
+tt_cache/
+*.tensorbin
+*.npy
+*.npz

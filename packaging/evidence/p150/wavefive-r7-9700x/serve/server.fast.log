@@ -1,0 +1,21 @@
+INFO:     Started server process [178209]
+INFO:     Waiting for application startup.
+2026-12-11 18:18:46,354 INFO tt_cellgemma.server: cellgemma-p150 ready in 8.8 s
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:20000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52308 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52314 - "GET /info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52322 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52334 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59212 - "POST /predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:59222 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:59230 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59238 - "GET /info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59246 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59254 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59258 - "POST /predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:59270 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [178209]

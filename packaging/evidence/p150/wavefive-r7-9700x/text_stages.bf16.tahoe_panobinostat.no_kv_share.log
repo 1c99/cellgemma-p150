@@ -1,0 +1,3 @@
+{"sample": "tahoe_panobinostat", "profile": "bf16", "control": "no_kv_share", "prompt_len": 4128, "golden_generated": 1024, "build_seconds": 2.1, "warm_cache": true, "layers": 42, "chained_prefill_seconds": 4.817, "host_peak_rss_gb": 13.1}
+teacher {'stage': 'teacher_forced_logits', 'pcc': 0.6027766652782355, 'nrmse': 0.11712928116321564, 'max_abs': 58.86681365966797, 'golden_absmax': 29.999656677246094, 'answer_top1': 0.25, 'answer_near_tie': 0.25, 'min_position_pcc': 0.4520641597923827, 'positions': 128}
+exit 0
