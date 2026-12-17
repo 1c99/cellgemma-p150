@@ -1,6 +1,0 @@
- 18:17:13 up  6:07,  4 users,  load average: 1.39, 3.02, 6.22
-FAIL cellgemma-p150 backend=tt profile=accurate sample=k562_myc tokens=64 first_token_match=1.0 top10_overlap=0.6 text='+GYPB -VIM +BLVRB -FTL +HBZ -RPL4 +ALAS2 -RPL12 +SLC25A37 -HMGA1 +HBG2 -NOP16 +C': top10_overlap 0.6 < 0.8
-exit 1
-PASS cellgemma-p150 backend=tt profile=accurate sample=tahoe_panobinostat tokens=64 first_token_match=1.0 top10_overlap=1.0 text='+HSP90AA1 -MDM2 +H1-0 -CA12 +H3-3B -SMAD3 +DHRS2 -FNDC3B +ARL6IP1 -PTPRJ +JPT1 -'
-exit 0
- 18:17:39 up  6:07,  4 users,  load average: 2.11, 3.06, 6.15

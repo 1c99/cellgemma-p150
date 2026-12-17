@@ -1,6 +1,0 @@
-{"sample": "tahoe_panobinostat", "profile": "bf16", "control": "none", "prompt_len": 4128, "golden_generated": 1024, "build_seconds": 4.5, "warm_cache": true, "layers": 42, "chained_prefill_seconds": 5.885, "traced_vs_eager_mismatched_steps": 0, "host_peak_rss_gb": 13.43}
-teacher {'stage': 'teacher_forced_logits', 'pcc': 0.9997309217115159, 'nrmse': 0.003313074354082346, 'max_abs': 1.824976921081543, 'golden_absmax': 29.999656677246094, 'answer_top1': 0.875, 'answer_near_tie': 1.0, 'min_position_pcc': 0.9993926214341146, 'positions': 128}
-decode {'min_step_pcc': 0.9992453643382652, 'greedy_prefix_match': 23, 'eager_decode_seconds': 81.335, 'eager_tokens_per_second': 12.578}
-genes {'genes_device': 504, 'genes_golden': 507, 'top10_overlap': 1.0, 'top25_overlap': 0.96, 'top50_overlap': 0.94, 'top100_overlap': 0.98, 'shared': 423, 'shared_of_golden': 0.834319526627219, 'rank_spearman': 0.9345767987503829}
-trace {'steps': 256, 'tokens_equal': True, 'traced_tokens_per_second': 18.993}
-exit 0
