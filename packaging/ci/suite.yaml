@@ -1,0 +1,33 @@
+# Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-11 p150a runs.
+schema: tt-med-ci/1
+port: cellgemma-p150
+env:
+  PYTHONPATH: "{repo}/code"
+  HF_HUB_OFFLINE: "1"
+  TT_DISPATCH_CORE_TYPE: worker
+  CELLGEMMA_DATA: "{data}"
+  CELLGEMMA_MODEL_DIR: "$HOME/.cache/huggingface/hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76"
+device_suite:
+  - step: e2e_fast
+    pytest: ["-q", "-s", "-m", "device", "code/tt_cellgemma/tests/test_e2e_device.py"]
+    env: {CELLGEMMA_PROFILE: fast}
+    ram: true
+  - step: e2e_accurate
+    pytest: ["-q", "-s", "-m", "device", "code/tt_cellgemma/tests/test_e2e_device.py"]
+    env: {CELLGEMMA_PROFILE: accurate}
+    ram: true
+bench:
+  - run: fast
+    argv: ["python", "code/scripts/bench.py", "--backend", "tt", "--profile", "fast", "--sample", "k562_myc",
+           "--max-new-tokens", "256", "--iters", "5", "--out", "{out}"]
+    ram: true
+    metrics:
+      - {name: decode_per_token_p50, path: [stages_ms, decode_per_token, p50], unit: ms, better: lower, n: 5,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/serve/bench.fast.k562_myc.json}
+  - run: accurate
+    argv: ["python", "code/scripts/bench.py", "--backend", "tt", "--profile", "accurate", "--sample", "k562_myc",
+           "--max-new-tokens", "256", "--iters", "5", "--out", "{out}"]
+    ram: true
+    metrics:
+      - {name: decode_per_token_p50, path: [stages_ms, decode_per_token, p50], unit: ms, better: lower, n: 5,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/serve/bench.accurate.k562_myc.json}

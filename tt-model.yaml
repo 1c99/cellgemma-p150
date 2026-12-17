@@ -34,6 +34,8 @@ source:
   # unpatched: models.demos.gemma4 (the E4B text decoder) and models.tt_transformers (paged attention config), plus
   # models/common, which gemma4 imports.
   code:
+    # models/common/utility_functions.py (and the other models/common shims) re-export this top-level tt-metal package.
+    - tt_py_test_utils_common
     - models/common
     - models/tt_transformers
     - models/demos/gemma4
@@ -119,6 +121,8 @@ card:
     Research on in silico perturbation screening with CellGemma on Tenstorrent hardware: ranking candidate drugs or
     gene knockdowns by their predicted transcriptional response, generating hypotheses for laboratory follow-up, and
     offline comparison with the fp32 CPU reference of the same weights. Biology research only, not clinical use.
+  prerequisites: |
+    - About 15.6 GB of free disk for the weights and the dataset decoders, fetched at serve time
   quickstart: |
     Predict the response of K562 control cell 0 of the weights repo to a MYC knockdown (the model card's own example)
     on the serving port (20000 by default):

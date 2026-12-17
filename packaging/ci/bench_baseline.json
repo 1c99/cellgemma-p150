@@ -1,0 +1,53 @@
+{
+ "schema": "tt-med-bench-baseline/1",
+ "port": "cellgemma-p150",
+ "host": "wavefive-r7-9700x",
+ "threshold": 0.15,
+ "source": "committed p150a evidence; AICLK was not recorded in those runs",
+ "metrics": {
+  "fast/decode_per_token_p50": {
+   "value": 43.858,
+   "unit": "ms",
+   "better": "lower",
+   "n": 5,
+   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/serve/bench.fast.k562_myc.json",
+   "path": [
+    "stages_ms",
+    "decode_per_token",
+    "p50"
+   ],
+   "aiclk_mhz": null,
+   "aa_noise": {
+    "spread": 0.0174,
+    "values": [
+     42.831,
+     43.581
+    ],
+    "recorded": "2026-12-15",
+    "aiclk_mhz_max": 1350
+   }
+  },
+  "accurate/decode_per_token_p50": {
+   "value": 48.39,
+   "unit": "ms",
+   "better": "lower",
+   "n": 5,
+   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/serve/bench.accurate.k562_myc.json",
+   "path": [
+    "stages_ms",
+    "decode_per_token",
+    "p50"
+   ],
+   "aiclk_mhz": null,
+   "aa_noise": {
+    "spread": 0.0004,
+    "values": [
+     47.937,
+     47.916
+    ],
+    "recorded": "2026-12-15",
+    "aiclk_mhz_max": 1350
+   }
+  }
+ }
+}
