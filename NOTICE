@@ -19,6 +19,7 @@ Third-party code used or followed
   The ExpressionDecoder module, prompt template and output parsing follow the example code of the
   google/cellgemma-e4b model card, Apache-2.0.
   Hugging Face transformers (Gemma 4 modules, the fp32 CPU reference), Apache-2.0, a dependency.
+  tt-med-common (code/tt_cellgemma/_vendor/tt_med_common), the shared code of the tt-med ports, Apache-2.0.
 
 Data
   code/tt_cellgemma/samples/*.request.json name control cells of google/cellgemma-e4b's controls_sample.json and

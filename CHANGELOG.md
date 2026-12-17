@@ -6,6 +6,23 @@ All notable changes to cellgemma-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-17
+
+### Removed
+
+- Not listed in the 0.1.1 entry: 0.1.1 stopped shipping the development evidence of 0.1.0 under `packaging/evidence/`
+  (device test logs, per-stage and end-to-end PCC records, gate checks, served smoke tests, earlier runs). The release
+  ships the speed files its docs read.
+
+### Fixed
+
+- `docs/PERFORMANCE.md`: the tahoe_panobinostat speed records (`serve/bench.<profile>.tahoe_panobinostat.{json,log}`)
+  now ship, the page names the files its rows come from, and the served `/predict` row is left out because its record
+  (a smoke test that also scores against the fp32 reference) is not in this release.
+- NOTICE names the vendored tt-med-common (`code/tt_cellgemma/_vendor/tt_med_common`).
+- README and model card: they said `docs/PERFORMANCE.md` gives every speed row with its N, p90 and evidence file,
+  which not every page does; they now say it gives every speed row and how it was measured.
+
 ## [0.1.1] - 2026-12-17
 
 ### Added
