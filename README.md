@@ -30,7 +30,7 @@ Source: [`serve/bench.accurate.k562_myc.json`](packaging/evidence/p150/wavefive-
 
 Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a**.
 
-Every speed row with its N, p90 and evidence file: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+Every speed row and how it was measured: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## Quickstart
 

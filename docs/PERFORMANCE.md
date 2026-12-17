@@ -26,4 +26,7 @@ seconds after a 1.6 s prefill. Decode time includes reading the 282k-entry logit
 | Decode, one token (ms, k562_myc / tahoe_panobinostat; tok/s) | 43.9 / 43.2; 22.8 / 23.2 | 48.4 / 48.0; 20.7 / 20.8 |
 | Stage 2 ExpressionDecoder on the host CPU (ms) | 2.0 / 2.5 | 2.0 / 2.5 |
 | Prediction with 256 generated tokens, both stages, Python API (ms) | 12808 / 12648 | 13977 / 13877 |
-| Served `/predict` round trip with 64 generated tokens, uvicorn on the same host (ms) | 4500 / 4500 | 4768 / 4768 |
+
+Sources: `serve/bench.<profile>.<sample>.json` for each profile and sample, the p50 of N=5 calls (the file also gives p99, min and max).
+The served `/predict` round trip was measured in a smoke test that also compares the output with the fp32
+reference; that record is not in this release, so its row is left out.
