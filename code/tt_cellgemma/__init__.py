@@ -1,6 +1,6 @@
 """CellGemma (google/cellgemma-e4b, Gemma-4 E4B) single-cell perturbation prediction on one Tenstorrent Blackhole p150a."""
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 PACKAGE_REPO = "1c99/cellgemma-p150"
 
 
