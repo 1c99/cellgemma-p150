@@ -28,7 +28,7 @@ Google DeepMind's CellGemma E4B (`google/cellgemma-e4b`), a single-cell perturba
 
 Source: [`serve/bench.accurate.k562_myc.json`](packaging/evidence/p150/wavefive-r7-9700x/serve/bench.accurate.k562_myc.json), [`serve/bench.fast.k562_myc.json`](packaging/evidence/p150/wavefive-r7-9700x/serve/bench.fast.k562_myc.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/cellgemma-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
-Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a**.
+Measured on one p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a**.
 
 Every speed row and how it was measured: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
