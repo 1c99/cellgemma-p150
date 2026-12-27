@@ -27,3 +27,31 @@ Data
   The *.reference.json files are fp32 CPU outputs of those requests, Apache-2.0.
   Details: code/tt_cellgemma/samples/README.md.
   The repository holds no patient data.
+
+Adapted code and upstream NOTICE files (Apache-2.0 section 4(d))
+
+Files here that are adapted from another project, each with the original's own copyright line:
+
+  code/tt_cellgemma/_vendor/tt_med_common/vit.py: from tt-metal models/experimental/depth_anything_v2/tt/model_def.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent AI ULC"
+  code/tt_cellgemma/tt/lazy_state.py: from tt-metal models/demos/gemma4/utils/substate.py: "SPDX-FileCopyrightText: © 2026 Tenstorrent USA, Inc."
+  code/tt_cellgemma/host/pli.py: from tt-metal models/demos/gemma4/tt/model.py: "SPDX-FileCopyrightText: © 2026 Tenstorrent USA, Inc."
+  code/tt_cellgemma/host/decoder.py: from google/cellgemma-e4b model card (README.md @ 6212145e): the original carries no copyright line
+  code/tt_cellgemma/host/prompts.py: from google/cellgemma-e4b model card (README.md @ 6212145e): the original carries no copyright line
+
+tt-metal's NOTICE (18b718f8):
+
+  Copyright 2026 Tenstorrent USA, Inc.
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+The rest of tt-metal's NOTICE covers LLVM-derived files and third-party build dependencies that this repository does not include.
