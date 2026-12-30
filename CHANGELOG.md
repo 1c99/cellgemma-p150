@@ -6,6 +6,7 @@ All notable changes to cellgemma-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+- docs: the 50 rows of the accuracy check v2 run of 2026-12-17 are published in the README and `docs/VALIDATION.md`, FAIL rows first. The verdict stays FAIL (25 of 50 rows pass). No new run.
 - docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
 - Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
 
