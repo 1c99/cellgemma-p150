@@ -1,8 +1,8 @@
 # Serving CellGemma (Gemma-4 E4B) on Blackhole with tt-model-manager
 
-> **Release v0.1.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release. Commands below that compare with them (the smoke test's reference check, the device
-> accuracy tests) need those files.
+> **This release** does not contain the frozen gates, the fp32 reference outputs (`*.reference.json`) or the
+> goldens. Commands below that compare with them need those files: without its reference file the smoke test
+> (also inside `container_smoke.sh`) ends in FAIL, and the device accuracy tests cannot score.
 
 
 This repo is the source of the tt-model container package `1c99/cellgemma-p150` (`kind: tt-dit-server`, schema
@@ -46,11 +46,23 @@ raises, and uvicorn exits non-zero; there is no CPU fallback. SIGTERM closes the
 ### Any machine, `cpu_fp32` backend (no device)
 
 The fp32 CPU reference of the same weights behind the same app (the official transformers model in float32: about
-32 GB of RAM and 16 GB of weights on disk; a 4,000-token prompt takes minutes). The smoke test compares against the
-shipped `<sample>.reference.json` and requires the same tokens.
+32 GB of RAM and 16 GB of weights on disk; a 4,000-token prompt takes minutes). The smoke test compares against
+`<sample>.reference.json` and, for this backend, requires the output tokens to match the reference's. Those files
+are not in this release, so without them the test prints `FAIL ... no fp32 CPU reference` and exits 1, even when
+`/predict` answers 200. To compare, write them first, on the same machine and environment (the prompt can depend on
+the processor, see Caveats):
 
 ```bash
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e '.[server,test]'
+export CELLGEMMA_DATA="$HOME/data/cellgemma-p150"   # its cellgemma-e4b/ is the weights snapshot (a symlink is enough)
+.venv/bin/python code/scripts/make_goldens.py --samples tahoe_panobinostat,k562_myc \
+  --max-new-tokens 64 --text-only --threads 8
+.venv/bin/python code/scripts/make_sample_references.py
+```
+
+Then serve and test:
+
+```bash
 CELLGEMMA_BACKEND=cpu_fp32 PYTHONPATH=code \
   .venv/bin/python -m uvicorn --host 127.0.0.1 --port 20000 --lifespan on tt_cellgemma.server.app:app &
 S=$!; .venv/bin/python code/tt_cellgemma/server/smoke_test.py --url http://127.0.0.1:20000 --wait 3600 \
@@ -131,7 +143,10 @@ after a failed start, 500 for an inference failure (with its detail) or non-fini
 
 ## 4. Caveats
 
-- Decoding is greedy, so a request is reproducible. The model card evaluates with sampling at temperature 0.7 and
-  up to 8192 new tokens; sampling is not offered here.
+- Decoding is greedy (no sampling). The prompt lists genes ordered by `np.argsort` with numpy's default sort, as in
+  the model card's code. That sort does not keep the order of equal values, and the order it gives them can differ
+  between processors (in a test with AVX-512 on and off on one PC), so the same request can build a
+  different prompt.
+- The model card evaluates with sampling at temperature 0.7 and up to 8192 new tokens; sampling is not offered here.
 - `/predict` has no admission bound: requests queue on the device lock, one generation at a time.
 - The tt weight cache is rebuilt when the container is recreated; set `CELLGEMMA_CACHE` to a persistent mount.

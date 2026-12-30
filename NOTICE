@@ -24,7 +24,7 @@ Third-party code used or followed
 Data
   code/tt_cellgemma/samples/*.request.json name control cells of google/cellgemma-e4b's controls_sample.json and
   the model card's two examples, Apache-2.0. No expression data is copied into this repository.
-  The *.reference.json files are fp32 CPU outputs of those requests, Apache-2.0.
+  The *.reference.json files (not in this release) are fp32 CPU outputs of those requests, Apache-2.0.
   Details: code/tt_cellgemma/samples/README.md.
   The repository holds no patient data.
 

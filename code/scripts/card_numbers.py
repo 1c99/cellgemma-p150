@@ -1,5 +1,5 @@
 """Print every number of the card's performance block from the committed p150 evidence of the test PC
-(packaging/evidence/p150/wavefive-r7-9700x/; packaging/CARD_SOURCES.md names the files and keys).
+(packaging/evidence/p150/wavefive-r7-9700x/; the code below names each file and key).
 
     python code/scripts/card_numbers.py
 """

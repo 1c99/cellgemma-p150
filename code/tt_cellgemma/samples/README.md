@@ -1,6 +1,6 @@
 # Samples
 
-> **Release v0.1.1.** The `*.reference.json` files described here are not in this release.
+> **This release** does not contain the `*.reference.json` files described here.
 
 
 Each sample is a `/predict` request body (`<name>.request.json`) and the fp32 CPU reference of the same request

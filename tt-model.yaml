@@ -101,8 +101,8 @@ verify:
   - "import ttnn; assert hasattr(ttnn, 'open_mesh_device') and hasattr(ttnn, 'DispatchCoreConfig')"
 
 card:
-  # The published README.md is generated from this block (render_model_card). packaging/CARD_SOURCES.md gives the
-  # evidence file and key of every number in performance.
+  # The published README.md is generated from this block (render_model_card). docs/PERFORMANCE.md and
+  # docs/VALIDATION.md name the evidence files of the numbers in performance.
   attribution: >-
     Derived from [google/cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b) by Google DeepMind, unmodified
     weights. CellGemma is built on Gemma 4 E4B; see its [launch blog](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/)
@@ -187,6 +187,7 @@ card:
     - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
     - The model card's Pearson delta benchmark was not reproduced on the device.
     - K562 gene lists hold many near ties, so greedy decoding on the device can rank genes differently from the fp32 reference.
+    - Genes with equal expression are ordered in the prompt by numpy's default sort, as in the model card's code. The order of tied values can differ between processors (in a test with AVX-512 on and off on one PC), so the same request can build a different prompt.
     - Batch 1 on one chip, one request at a time. Greedy decoding only.
     - The `cpu_fp32` backend needs about 32 GB of RAM and takes minutes per prediction.
     - tt-med has no adapter for CellGemma's predict call yet; use this package's Python API or server.
@@ -195,15 +196,15 @@ card:
     - Upstream code: the ExpressionDecoder module, prompt template and output parsing follow the model card's example code (Apache-2.0). The tt-metal model code (`models/demos/gemma4`, `models/tt_transformers`, `models/common`) is used from tt-metal; the fp32 CPU reference runs the transformers Gemma-4 modules.
     - Port and serving code (`code/`): Apache-2.0.
     - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified.
-    - Samples: `code/tt_cellgemma/samples/*.request.json` name control cells of the weights repo and the model card's two examples (Apache-2.0); the `*.reference.json` files are fp32 CPU outputs of those requests (Apache-2.0).
+    - Samples: `code/tt_cellgemma/samples/*.request.json` name control cells of the weights repo and the model card's two examples (Apache-2.0); the `*.reference.json` files (not in this release) are fp32 CPU outputs of those requests (Apache-2.0).
     - Media: [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
   related: |
-    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B image and text question answering on the p150.
+    - [1c99/medgemma-4b-p150](https://github.com/1c99/medgemma-4b-p150): MedGemma 4B image and text question answering on the p150.
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
-    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/medsam-p150](https://github.com/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
     - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
-    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
-    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
+    - [1c99/flexray-p150](https://github.com/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
+    - [1c99/h-optimus-0-p150](https://github.com/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
   license:
     id: apache-2.0
     link: https://ai.google.dev/gemma/apache_2

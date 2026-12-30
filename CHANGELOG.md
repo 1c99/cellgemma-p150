@@ -6,9 +6,38 @@ All notable changes to cellgemma-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-31
+
+### Added
+
+- `packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.json`: the record of the accuracy check v2 run of
+  2026-12-17 (sha256 `5559b0b134984f25ec6751f440982f093e9858f9d7c3411383e87baf68e7ca67`, the one README and
+  `docs/VALIDATION.md` name). No new run; the verdict stays FAIL (25 of 50 rows pass).
+
+### Changed
+
+- `__version__` is 0.1.4, equal to the release tag. Files changed under `code/`: `PYTHON.md`,
+  `scripts/card_numbers.py` (its docstring only), `tt_cellgemma/__init__.py` and `tt_cellgemma/samples/README.md`. No model or runtime code changes apart from the
+  version string.
 - docs: the 50 rows of the accuracy check v2 run of 2026-12-17 are published in the README and `docs/VALIDATION.md`, FAIL rows first. The verdict stays FAIL (25 of 50 rows pass). No new run.
 - docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
-- Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
+- Docs wording only: the machine the numbers were measured on is now called "the test PC". That wording change touched no code, number or link.
+
+### Fixed
+
+- README and `docs/VALIDATION.md` said that record was not part of the release; it now is.
+- README, model card and `SERVING.md` did not say that the prompt can depend on the processor: genes with equal
+  expression are ordered by numpy's default sort, and the order of tied values can differ between processors (in a
+  test with AVX-512 on and off on one PC), so the same request can build a different prompt.
+- `SERVING.md` said the reference files the smoke test compares with are shipped. They are not; it now says how to write
+  them. The second step, `make_sample_references.py`, was run on 2026-12-31 on fp32 outputs made earlier; the first,
+  `make_goldens.py` (about 32 GB of RAM), was not run again.
+- `docs/PERFORMANCE.md` said its text is copied unchanged from the model card. The card shows fewer rows.
+- Model card: four related ports linked to Hugging Face pages that are not public; they link to GitHub. A comment in
+  `tt-model.yaml` and the docstring of `code/scripts/card_numbers.py` named `packaging/CARD_SOURCES.md`, which is not in
+  this repository.
+- `NOTICE` and the model card: the `*.reference.json` files they describe are not in this release.
+- `PYTHON.md`, `code/PYTHON.md`, `SERVING.md` and the sample notes named release v0.1.1.
 
 ## [0.1.3] - 2026-12-25
 

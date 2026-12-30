@@ -123,13 +123,14 @@ Rows per profile: `accurate` 12 PASS, 13 FAIL; `fast` 13 PASS, 12 FAIL. Every ro
 | `fast` | heldout | `k562_myc_gata1_expression_pcc` | 0.6398154671123246 | 0.7319011733080537 | 0.3601845328876754 | 0.2680988266919463 | 0.40215824003791945 | PASS |
 | `fast` | heldout | `tahoe_panobinostat_c1_first_token` | 1.0 | 1.0 | 0.0 | 0.0 | 0.001 | PASS |
 
-The rows are copied as they are from the run's results file (sha256 `5559b0b134984f25ec6751f440982f093e9858f9d7c3411383e87baf68e7ca67`, code at `c1245de`, scored 2026-12-17). That file is not part of this release, and the commit is from the development history, which is not public.
+The rows are copied as they are from the run's results file (sha256 `5559b0b134984f25ec6751f440982f093e9858f9d7c3411383e87baf68e7ca67`, code at `c1245de`, scored 2026-12-17). That file is [`results.json`](packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.json); the commit is from the development history, which is not public.
 
 ## Limitations
 
 - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
 - The model card's Pearson delta benchmark was not reproduced on the device.
 - K562 gene lists hold many near ties, so greedy decoding on the device can rank genes differently from the fp32 reference.
+- Genes with equal expression are ordered in the prompt by numpy's default sort, as in the model card's code. The order of tied values can differ between processors (in a test with AVX-512 on and off on one PC), so the same request can build a different prompt.
 - Batch 1 on one chip, one request at a time. Greedy decoding only.
 - The `cpu_fp32` backend needs about 32 GB of RAM and takes minutes per prediction.
 - tt-med has no adapter for CellGemma's predict call yet; use this package's Python API or server.

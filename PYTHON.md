@@ -1,8 +1,8 @@
 # Python API: CellGemma (Gemma-4 E4B) on Blackhole
 
-> **Release v0.1.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release. Commands below that compare with them (the smoke test's reference check, the device
-> accuracy tests) need those files.
+> **This release** does not contain the frozen gates, the fp32 reference outputs (`*.reference.json`) or the
+> goldens. Commands below that compare with them need those files: without its reference file the smoke test
+> (also inside `container_smoke.sh`) ends in FAIL, and the device accuracy tests cannot score.
 
 
 Use this API from Python code (a pipeline, a notebook, an evaluation script). You do not need the HTTP server: the
